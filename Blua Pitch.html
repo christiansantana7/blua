@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Blua — Sua saúde, compreendida.</title>
+<meta name="description" content="O agente pessoal de saúde que conecta seu anel, seus exames e seu contexto." />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+
+<!-- ============================================================
+     NAV
+     ============================================================ -->
+<header class="nav">
+  <div class="container nav-row">
+    <a href="#top" class="brand" aria-label="Blua">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Blua</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#produto">Produto</a>
+      <a href="#anel">Anel</a>
+      <a href="#inteligencia">Inteligência</a>
+      <a href="#contexto">Seu contexto</a>
+    </nav>
+    <button class="nav-cta" onclick="document.getElementById('waitlist').scrollIntoView({behavior:'smooth'})">
+      Entrar na espera
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 6h6m0 0L6 3m3 3L6 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero" id="top">
+  <div class="hero-stars"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-canvas-wrap">
+    <canvas id="hero-canvas"></canvas>
+  </div>
+
+  <div class="container hero-inner">
+    <div class="kicker"><span class="num">01</span><span>&nbsp;/&nbsp;agente pessoal de saúde</span></div>
+    <h1 class="h-display" style="margin-top: 1.5rem;">Blua.</h1>
+    <p class="hero-tagline">Sua saúde, <em>compreendida.</em><br/>Em tempo real, com todo o seu contexto.</p>
+  </div>
+
+  <div class="hero-meta">
+    <span>São Paulo · 2026</span>
+    <span class="scroll-cue">Role para conhecer</span>
+    <span>Beta privado</span>
+  </div>
+</section>
+
+<!-- ============================================================
+     PROBLEM
+     ============================================================ -->
+<section class="problem container section-pad" id="produto">
+  <div class="kicker"><span class="num">02</span><span>&nbsp;/&nbsp;o problema</span></div>
+  <h2 class="h-1 reveal-h" style="margin-top: 1.25rem; max-width: 16ch;">
+    Seus dados estão em todo lugar. Em lugar nenhum.
+  </h2>
+  <p class="lede reveal" style="margin-top: 1.5rem;">
+    Anel, balança, exame de sangue, receita do médico, sintoma que você anotou no celular.
+    Pedaços de você espalhados — incapazes de conversar entre si.
+  </p>
+
+  <div class="problem-stage reveal" id="problem-stage">
+    <svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <radialGradient id="centerGrad" cx="50%" cy="50%">
+          <stop offset="0%"  stop-color="var(--accent-2)" stop-opacity="0.9"/>
+          <stop offset="60%" stop-color="var(--accent)"   stop-opacity="0.4"/>
+          <stop offset="100%" stop-color="var(--accent)"  stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+
+      <!-- connecting lines (drawn from each dot to center) -->
+      <g stroke="var(--accent)" stroke-width="1" fill="none" stroke-linecap="round">
+        <line class="connect-line" x1="150" y1="120" x2="600" y2="300" />
+        <line class="connect-line" x1="280" y1="450" x2="600" y2="300" />
+        <line class="connect-line" x1="500" y1="90"  x2="600" y2="300" />
+        <line class="connect-line" x1="780" y1="140" x2="600" y2="300" />
+        <line class="connect-line" x1="980" y1="220" x2="600" y2="300" />
+        <line class="connect-line" x1="1050" y1="430" x2="600" y2="300" />
+        <line class="connect-line" x1="820" y1="490" x2="600" y2="300" />
+        <line class="connect-line" x1="420" y1="510" x2="600" y2="300" />
+      </g>
+
+      <!-- center node -->
+      <g id="center-pulse">
+        <circle cx="600" cy="300" r="80" fill="url(#centerGrad)" />
+        <circle cx="600" cy="300" r="22" fill="var(--accent-2)" />
+        <circle cx="600" cy="300" r="22" fill="none" stroke="var(--accent-2)" stroke-width="1" opacity="0.6">
+          <animate attributeName="r" from="22" to="60" dur="2.4s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" from="0.6" to="0" dur="2.4s" repeatCount="indefinite"/>
+        </circle>
+        <text x="600" y="380" text-anchor="middle" class="dot-label" fill="var(--text)">BLUA</text>
+      </g>
+
+      <!-- data dots -->
+      <g>
+        <g class="data-dot" transform="translate(150 120)">
+          <circle r="10" fill="var(--text)" />
+          <text class="dot-label" x="20" y="5">BPM · 72</text>
+        </g>
+        <g class="data-dot" transform="translate(280 450)">
+          <circle r="10" fill="var(--text)" />
+          <text class="dot-label" x="20" y="5">SpO₂ · 97%</text>
+        </g>
+        <g class="data-dot" transform="translate(500 90)">
+          <circle r="10" fill="var(--text)" />
+          <text class="dot-label" x="20" y="5">Sono · 7h12</text>
+        </g>
+        <g class="data-dot" transform="translate(780 140)">
+          <circle r="10" fill="var(--text)" />
+          <text class="dot-label" x="20" y="5">HRV · 48ms</text>
+        </g>
+        <g class="data-dot" transform="translate(980 220)">
+          <circle r="10" fill="var(--text)" />
+          <text class="dot-label" x="20" y="5">Hemograma</text>
+        </g>
+        <g class="data-dot" transform="translate(1050 430)">
+          <circle r="10" fill="var(--text)" />
+          <text class="dot-label" x="-110" y="5">Vitamina D · 28</text>
+        </g>
+        <g class="data-dot" transform="translate(820 490)">
+          <circle r="10" fill="var(--text)" />
+          <text class="dot-label" x="20" y="5">Losartana 50mg</text>
+        </g>
+        <g class="data-dot" transform="translate(420 510)">
+          <circle r="10" fill="var(--text)" />
+          <text class="dot-label" x="20" y="5">8.247 passos</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONVERSA — Meet Blua
+     ============================================================ -->
+<section class="conversa container">
+  <div class="conversa-grid">
+    <div>
+      <div class="kicker"><span class="num">03</span><span>&nbsp;/&nbsp;conheça blua</span></div>
+      <h2 class="h-1 reveal-h" style="margin-top: 1.25rem;">
+        Um agente. Não um chatbot.
+      </h2>
+      <p class="lede reveal" style="margin-top: 1.5rem;">
+        Blua entende seu baseline. Reconhece o que é normal pra você — e pergunta
+        antes de afirmar. Conversa como um médico que conhece sua história.
+      </p>
+      <div class="reveal" style="margin-top: 2rem; display: flex; flex-direction: column; gap: 0.75rem; font-size: 13.5px; color: var(--text-dim);">
+        <div style="display:flex; gap: .65rem; align-items:flex-start;">
+          <span style="color:var(--accent-2); font-family:var(--font-mono); font-size: 11px; line-height: 1.4;">→</span>
+          <span>Correlaciona métricas do anel com exames, sintomas e medicação.</span>
+        </div>
+        <div style="display:flex; gap: .65rem; align-items:flex-start;">
+          <span style="color:var(--accent-2); font-family:var(--font-mono); font-size: 11px; line-height: 1.4;">→</span>
+          <span>Aprende seu padrão e alerta quando algo sai da curva.</span>
+        </div>
+        <div style="display:flex; gap: .65rem; align-items:flex-start;">
+          <span style="color:var(--accent-2); font-family:var(--font-mono); font-size: 11px; line-height: 1.4;">→</span>
+          <span>Sugere conduta — nunca substitui o médico, sempre informa a conversa.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="chat" id="chat">
+      <div class="chat-header">
+        <div class="chat-avatar"></div>
+        <div style="flex:1;">
+          <div class="chat-title">Blua</div>
+          <div class="chat-status">Online · sincronizado agora</div>
+        </div>
+      </div>
+
+      <div class="msg-time">Hoje · 07:12</div>
+
+      <div class="msg blua">
+        Bom dia. Sua HRV caiu 22% esta noite <span class="metric-inline">(38ms · normal 48ms)</span>. O sono profundo também ficou abaixo. Como você está se sentindo?
+      </div>
+
+      <div class="msg user">Cansado. Dormi tarde e tomei vinho no jantar.</div>
+
+      <div class="msg blua">
+        Faz sentido. Álcool reduz seu sono REM em média 30% — você sentiu isso ontem em outras três noites. Sugiro hoje: hidratação extra, evitar treino intenso e dormir antes das 23h.
+      </div>
+
+      <div class="msg user">E meu exame da semana passada?</div>
+
+      <div class="typing"><span></span><span></span><span></span></div>
+
+      <div class="msg blua">
+        Sua vitamina D segue baixa <span class="metric-inline">(28 ng/mL)</span>. Encaminhei a comparação dos últimos 3 hemogramas pro Dr. Bernardes. Você tem consulta dia 14.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     RING — qualquer anel
+     ============================================================ -->
+<section class="ring-section" id="anel">
+  <div class="ring-stage">
+    <div class="ring-canvas">
+      <canvas id="showcase-canvas"></canvas>
+    </div>
+
+    <div class="container" style="position: relative; z-index: 2;">
+      <div style="max-width: 36rem;">
+        <div class="kicker"><span class="num">04</span><span>&nbsp;/&nbsp;o anel</span></div>
+        <h2 class="h-1 reveal-h" style="margin-top: 1.25rem;">
+          Funciona com o anel que você já tem.
+        </h2>
+        <p class="lede reveal" style="margin-top: 1.5rem;">
+          Blua é agnóstico de hardware. Conecte Oura, Ultrahuman, RingConn ou Apple Watch.
+          Os sinais são seus — nós só os entendemos melhor.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" style="margin-top: -4rem; position: relative; z-index: 3;">
+    <div class="ring-specs" id="ring-section">
+      <div class="spec reveal">
+        <div class="spec-label">Amostragem</div>
+        <div class="spec-value">256 Hz · contínuo</div>
+      </div>
+      <div class="spec reveal">
+        <div class="spec-label">Sinais lidos</div>
+        <div class="spec-value">BPM · HRV · SpO₂ · temperatura</div>
+      </div>
+      <div class="spec reveal">
+        <div class="spec-label">Latência de sync</div>
+        <div class="spec-value">&lt; 4s · BLE</div>
+      </div>
+    </div>
+
+    <div class="compat-row reveal">
+      <span class="compat-label">Compatível</span>
+      <span class="compat-brand">Oura</span>
+      <span class="compat-brand">Ultrahuman</span>
+      <span class="compat-brand">RingConn</span>
+      <span class="compat-brand">Apple Health</span>
+      <span class="compat-brand">Google Fit</span>
+      <span class="compat-brand" style="color:var(--text-mute);">+ 12 outros</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     DASHBOARD — what it tracks
+     ============================================================ -->
+<section class="dashboard container">
+  <div class="kicker"><span class="num">05</span><span>&nbsp;/&nbsp;o que blua acompanha</span></div>
+  <h2 class="h-1 reveal-h" style="margin-top: 1.25rem; max-width: 22ch;">
+    Tudo o que você é, medido continuamente.
+  </h2>
+
+  <div class="dash-grid">
+
+    <!-- BPM big card -->
+    <div class="dash-card bpm-card reveal">
+      <div class="label">Frequência cardíaca · ao vivo</div>
+      <div class="bpm-pulse"><span class="dot"></span><span>LIVE</span></div>
+      <div class="big"><span data-count="68">0</span><span class="unit">bpm</span></div>
+      <div class="sub">Repouso · HRV <span style="color:var(--text);">48 ms</span></div>
+      <div class="bpm-chart"><svg id="bpm-svg" xmlns="http://www.w3.org/2000/svg"></svg></div>
+    </div>
+
+    <!-- SpO2 -->
+    <div class="dash-card reveal">
+      <div class="label">Saturação · SpO₂</div>
+      <div class="spo2-ring-wrap">
+        <svg viewBox="0 0 120 120" style="width:100%;height:100%; transform: rotate(-90deg);">
+          <circle cx="60" cy="60" r="50" stroke="rgba(255,255,255,0.06)" stroke-width="8" fill="none"/>
+          <circle class="activity-ring" cx="60" cy="60" r="50" data-pct="97"
+                  stroke="var(--accent-2)" stroke-width="8" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+          <div style="font-size: 28px; font-weight: 500; letter-spacing: -0.02em;"><span data-count="97">0</span>%</div>
+          <div style="font-size: 10px; color: var(--text-mute); letter-spacing: 0.1em; text-transform: uppercase;">ÓTIMO</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Atividade -->
+    <div class="dash-card reveal">
+      <div class="label">Atividade · dia</div>
+      <div class="activity-rings">
+        <svg viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="50" stroke="rgba(255,92,122,0.12)" stroke-width="8" fill="none"/>
+          <circle class="activity-ring" cx="60" cy="60" r="50" data-pct="82"
+                  stroke="#FF5C7A" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <circle cx="60" cy="60" r="38" stroke="rgba(74,222,128,0.12)" stroke-width="8" fill="none"/>
+          <circle class="activity-ring" cx="60" cy="60" r="38" data-pct="64"
+                  stroke="#4ADE80" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <circle cx="60" cy="60" r="26" stroke="rgba(0,212,255,0.12)" stroke-width="8" fill="none"/>
+          <circle class="activity-ring" cx="60" cy="60" r="26" data-pct="91"
+                  stroke="var(--accent-2)" stroke-width="8" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div style="display:flex; justify-content:space-around; margin-top: 0.5rem; font-family: var(--font-mono); font-size: 10px; color: var(--text-mute);">
+        <span><span style="color:#FF5C7A;">●</span> Mover</span>
+        <span><span style="color:#4ADE80;">●</span> Treino</span>
+        <span><span style="color:var(--accent-2);">●</span> De pé</span>
+      </div>
+    </div>
+
+    <!-- Sono -->
+    <div class="dash-card reveal" style="grid-column: 2 / span 2;">
+      <div style="display:flex; justify-content:space-between; align-items:baseline;">
+        <div class="label">Sono · ontem</div>
+        <div class="sub" style="margin: 0;">7h 12min · eficiência 86%</div>
+      </div>
+      <div class="sleep-bars">
+        <div class="sleep-bar deep" data-pct="68"><div class="fill"></div><span class="name">Profundo</span><span class="pct">1h 42min</span></div>
+        <div class="sleep-bar rem"  data-pct="52"><div class="fill"></div><span class="name">REM</span><span class="pct">1h 18min</span></div>
+        <div class="sleep-bar light" data-pct="88"><div class="fill"></div><span class="name">Leve</span><span class="pct">4h 12min</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     ALERTS — Proactive Intelligence
+     ============================================================ -->
+<section class="alerts container" id="inteligencia">
+  <div style="display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 2rem;">
+    <div style="max-width: 32rem;">
+      <div class="kicker"><span class="num">06</span><span>&nbsp;/&nbsp;inteligência proativa</span></div>
+      <h2 class="h-1 reveal-h" style="margin-top: 1.25rem;">
+        Não espera você notar.
+      </h2>
+    </div>
+    <p class="lede reveal" style="max-width: 32rem;">
+      Blua acompanha seu baseline 24/7. Quando algo muda — antes de virar sintoma —
+      você já sabe.
+    </p>
+  </div>
+
+  <div class="alerts-grid" data-stagger>
+
+    <div class="alert-card">
+      <div class="alert-tag warn">Atenção</div>
+      <div class="alert-headline">Sua HRV está caindo há 4 noites seguidas.</div>
+      <div class="alert-body">
+        Padrão consistente com fadiga acumulada ou início de quadro viral. Considere reduzir
+        treinos intensos hoje e amanhã.
+      </div>
+      <div class="alert-foot">
+        <span>Baseline 48ms → 38ms</span>
+        <span class="metric">↓ 21%</span>
+      </div>
+    </div>
+
+    <div class="alert-card">
+      <div class="alert-tag info">Recomendação</div>
+      <div class="alert-headline">Hora de repor vitamina D.</div>
+      <div class="alert-body">
+        Seu último exame (28 ng/mL) está abaixo do ideal. Combinado com o inverno e
+        baixa exposição solar dos últimos 21 dias, sugiro conversar com seu médico.
+      </div>
+      <div class="alert-foot">
+        <span>Exame · 14 Mai</span>
+        <span class="metric">28 ng/mL</span>
+      </div>
+    </div>
+
+    <div class="alert-card">
+      <div class="alert-tag good">Tudo bem</div>
+      <div class="alert-headline">Seu sono profundo voltou ao normal.</div>
+      <div class="alert-body">
+        Depois de uma semana abaixo da média, suas últimas 3 noites recuperaram o padrão.
+        Continue priorizando dormir antes das 23h.
+      </div>
+      <div class="alert-foot">
+        <span>Média 7 dias</span>
+        <span class="metric">1h 38min</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     DATA — your data, your context
+     ============================================================ -->
+<section class="data-section container" id="contexto">
+  <div class="data-stage">
+    <div class="docs-pile">
+      <div class="absorb-beam"></div>
+
+      <div class="doc doc-1">
+        <div class="doc-h"><span>HEMOGRAMA</span><span>14.05</span></div>
+        <div class="doc-title">Resultado laboratorial</div>
+        <div class="doc-rows">
+          <div class="doc-row"><span>Hemoglobina</span><span class="v">14.2 g/dL</span></div>
+          <div class="doc-row"><span>Hematócrito</span><span class="v">42.1%</span></div>
+          <div class="doc-row"><span>Vitamina D</span><span class="v warn">28 ng/mL</span></div>
+          <div class="doc-row"><span>TSH</span><span class="v good">2.1 mUI/L</span></div>
+          <div class="doc-row"><span>Glicemia</span><span class="v">88 mg/dL</span></div>
+        </div>
+      </div>
+
+      <div class="doc doc-2">
+        <div class="doc-h"><span>SINTOMAS</span><span>HOJE</span></div>
+        <div class="doc-title">Anotações</div>
+        <div class="doc-rows">
+          <div class="doc-row"><span>Dor de cabeça</span><span class="v">leve, frontal</span></div>
+          <div class="doc-row"><span>Sono</span><span class="v warn">interrompido</span></div>
+          <div class="doc-row"><span>Apetite</span><span class="v">normal</span></div>
+          <div class="doc-row"><span>Humor</span><span class="v">3 / 5</span></div>
+        </div>
+      </div>
+
+      <div class="doc doc-3">
+        <div class="doc-h"><span>MEDICAÇÃO</span><span>EM USO</span></div>
+        <div class="doc-title">Prescrição ativa</div>
+        <div class="doc-rows">
+          <div class="doc-row"><span>Losartana 50mg</span><span class="v">1x · manhã</span></div>
+          <div class="doc-row"><span>Vitamina D 7000UI</span><span class="v">1x · semana</span></div>
+          <div class="doc-row"><span>Ômega-3</span><span class="v">2g · jantar</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="kicker"><span class="num">07</span><span>&nbsp;/&nbsp;seu contexto</span></div>
+      <h2 class="h-1 reveal-h" style="margin-top: 1.25rem;">
+        Tudo o que importa, no mesmo lugar.
+      </h2>
+      <p class="lede reveal" style="margin-top: 1.5rem;">
+        Fotografe um exame. Digite um sintoma. Cole uma receita. Blua absorve, organiza
+        e correlaciona com tudo que o anel já mede.
+      </p>
+      <div class="reveal" style="margin-top: 2rem; display:flex; flex-direction: column; gap: 1rem; font-size: 13.5px;">
+        <div style="padding: 1rem 1.25rem; border: 1px solid var(--border); border-radius: 12px; display:flex; justify-content:space-between; color: var(--text-dim);">
+          <span>Exames laboratoriais</span><span style="color:var(--text); font-family: var(--font-mono); font-size: 12px;">PDF · foto · texto</span>
+        </div>
+        <div style="padding: 1rem 1.25rem; border: 1px solid var(--border); border-radius: 12px; display:flex; justify-content:space-between; color: var(--text-dim);">
+          <span>Sintomas e humor</span><span style="color:var(--text); font-family: var(--font-mono); font-size: 12px;">voz · texto</span>
+        </div>
+        <div style="padding: 1rem 1.25rem; border: 1px solid var(--border); border-radius: 12px; display:flex; justify-content:space-between; color: var(--text-dim);">
+          <span>Medicação em uso</span><span style="color:var(--text); font-family: var(--font-mono); font-size: 12px;">manual · receita</span>
+        </div>
+        <div style="padding: 1rem 1.25rem; border: 1px solid var(--border); border-radius: 12px; display:flex; justify-content:space-between; color: var(--text-dim);">
+          <span>Histórico médico</span><span style="color:var(--text); font-family: var(--font-mono); font-size: 12px;">importar</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CTA
+     ============================================================ -->
+<section class="cta container" id="waitlist">
+  <div class="cta-eyebrow">
+    <span class="dot"></span>
+    <span>Beta privado · 2026</span>
+  </div>
+  <h2 class="h-display reveal-h" style="font-size: clamp(48px, 7.5vw, 112px);">
+    Conheça-se melhor.
+  </h2>
+  <p class="lede reveal" style="margin: 1.5rem auto 0; max-width: 38rem; text-align: center;">
+    Estamos abrindo as primeiras 500 vagas para o beta. Sem fila de espera vazia —
+    quem entra, usa.
+  </p>
+  <form class="cta-form reveal" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Recebido ✓'; this.querySelector('input').value='';">
+    <input type="email" placeholder="seu@email.com" required />
+    <button type="submit">Entrar</button>
+  </form>
+  <p class="cta-fineprint">Sem spam. Você recebe um convite quando sua vaga abrir.</p>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer">
+  <div class="container footer-row">
+    <div style="display:flex; align-items:center; gap: 0.5rem;">
+      <span class="brand-mark" style="width:14px; height:14px;"></span>
+      <span>Blua · 2026</span>
+    </div>
+    <div class="footer-links">
+      <a href="#">Privacidade</a>
+      <a href="#">Termos</a>
+      <a href="#">Compliance</a>
+      <a href="#">Contato</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Tweaks mount -->
+<div id="tweaks-root"></div>
+
+<!-- ============================================================
+     SCRIPTS
+     ============================================================ -->
+<!-- Three.js -->
+<script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+<!-- GSAP + ScrollTrigger -->
+<script src="https://unpkg.com/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://unpkg.com/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<!-- Lenis smooth scroll -->
+<script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+<!-- React + Babel for Tweaks panel -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script src="ring.js"></script>
+<script src="main.js"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="tweaks.jsx"></script>
+
+</body>
+</html>
